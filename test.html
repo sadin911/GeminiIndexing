@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gemini Mock</title>
+    <style>
+        body { font-family: Roboto, sans-serif; padding: 20px; max-width: 800px; margin: 0 auto; line-height: 1.6; }
+        .message-content { margin-bottom: 30px; border-bottom: 1px solid #eee; padding-bottom: 20px; }
+        .user-query { background-color: #f0f4f8; padding: 10px; border-radius: 8px; font-weight: bold; color: #333; margin-bottom: 10px; }
+        h2 { color: #4285f4; border-bottom: 2px solid #4285f4; display: inline-block; }
+        h3 { color: #34a853; }
+        .model-response { padding: 10px; }
+    </style>
+    <!-- Link the extension styles for the test -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <h1>Gemini Mock Interface</h1>
+    <p>This page simulates the structure of a Gemini chat to test the ToC extension.</p>
+
+    <!-- Turn 1 -->
+    <div class="message-content">
+        <div class="user-query">How do I use React Hooks?</div>
+        <div class="model-response">
+            <h2>Introduction to Hooks</h2>
+            <p>Hooks are a new addition in React 16.8.</p>
+            <h3>useState</h3>
+            <p>Allows you to add React state to function components.</p>
+            <h3>useEffect</h3>
+            <p>Lets you perform side effects in function components.</p>
+        </div>
+    </div>
+
+    <!-- Turn 2 -->
+    <div class="message-content">
+        <div class="user-query">Give me a code example</div>
+        <div class="model-response">
+            <h2>Example Component</h2>
+            <p>Here is a simple counter:</p>
+            <strong>Key Concepts</strong>
+            <p>Note how <code>setCount</code> is used.</p>
+        </div>
+    </div>
+    
+    <!-- Turn 3 -->
+    <div class="message-content">
+        <div class="user-query">What about custom hooks?</div>
+        <div class="model-response">
+            <h2>Building Your Own Hooks</h2>
+            <p>Building your own Hooks lets you extract component logic.</p>
+        </div>
+    </div>
+    
+    <!-- Placeholder for the script -->
+    <script src="content.js"></script>
+
+</body>
+</html>

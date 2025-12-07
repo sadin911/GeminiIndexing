@@ -1,0 +1,160 @@
+/* Main Sidebar Container */
+#gemini-toc-sidebar {
+  position: fixed;
+  right: 20px;
+  top: 100px;
+  width: 250px;
+  max-height: 80vh;
+  background-color: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  z-index: 9999;
+  font-family: 'Google Sans', Roboto, sans-serif;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  overflow: hidden;
+}
+
+#gemini-toc-sidebar.collapsed {
+  width: 40px;
+  height: 40px;
+  border-radius: 20px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+/* Dark Mode Support (Basic heuristic if Gemini puts a class on body, 
+   otherwise we assume light but provide dark styles that might need manual trigger or media query) */
+@media (prefers-color-scheme: dark) {
+  #gemini-toc-sidebar {
+    background-color: #1e1e1e;
+    border-color: #333;
+    color: #e0e0e0;
+  }
+}
+
+/* Header & Toggle */
+#gemini-toc-header {
+  padding: 12px 16px;
+  border-bottom: 1px solid #f0f0f0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #fafafa;
+  font-size: 14px;
+  font-weight: 600;
+  color: #5f6368;
+}
+
+@media (prefers-color-scheme: dark) {
+  #gemini-toc-header {
+    background-color: #2d2d2d;
+    border-bottom-color: #333;
+    color: #aaa;
+  }
+}
+
+#gemini-toc-toggle {
+  cursor: pointer;
+  background: none;
+  border: none;
+  font-size: 16px;
+  line-height: 1;
+  padding: 4px;
+  border-radius: 4px;
+  color: inherit;
+}
+
+#gemini-toc-toggle:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+/* Content List */
+#gemini-toc-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 0;
+  font-size: 13px;
+}
+
+/* Scrollbar styling */
+#gemini-toc-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+#gemini-toc-content::-webkit-scrollbar-thumb {
+  background-color: #ccc;
+  border-radius: 3px;
+}
+
+/* List Items */
+.toc-item {
+  display: block;
+  padding: 6px 16px;
+  color: #333;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-left: 2px solid transparent;
+  cursor: pointer;
+}
+
+@media (prefers-color-scheme: dark) {
+  .toc-item {
+    color: #ccc;
+  }
+}
+
+.toc-item:hover {
+  background-color: #f5f5f5;
+  color: #1a73e8;
+}
+
+@media (prefers-color-scheme: dark) {
+  .toc-item:hover {
+    background-color: #333;
+    color: #8ab4f8;
+  }
+}
+
+.toc-item.level-1 {
+  font-weight: 500;
+  margin-top: 4px;
+}
+
+/* Group nesting */
+.toc-group {
+  margin-bottom: 8px;
+}
+
+.toc-subgroups .toc-item.level-2 {
+  padding-left: 32px;
+  /* Deeper indent for explicit hierarchy */
+  border-left: 2px solid #e0e0e0;
+  margin-left: 10px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .toc-item.level-2 {
+    color: #999;
+  }
+}
+
+/* Collapsed State Icon Only */
+#gemini-toc-sidebar.collapsed #gemini-toc-header {
+  border-bottom: none;
+  padding: 0;
+  justify-content: center;
+  height: 100%;
+}
+
+#gemini-toc-sidebar.collapsed .toc-title-text {
+  display: none;
+}
+
+#gemini-toc-sidebar.collapsed #gemini-toc-content {
+  display: none;
+}
