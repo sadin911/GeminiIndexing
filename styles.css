@@ -1,277 +1,199 @@
-/* Main Sidebar Container */
+/* Existing Styles remain similar, just adding Split Button Support */
+
 #gemini-toc-sidebar {
   position: fixed;
+  top: 60px;
   right: 20px;
-  top: 100px;
-  width: 250px;
+  width: 300px;
   max-height: 80vh;
-  background-color: #ffffff;
-  border: 1px solid #e0e0e0;
-  border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  background: #1e1e1e;
+  color: #e0e0e0;
+  border: 1px solid #333;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
   z-index: 9999;
   font-family: 'Google Sans', Roboto, sans-serif;
   display: flex;
   flex-direction: column;
-  transition: transform 0.3s ease, opacity 0.3s ease;
-  overflow: hidden;
+  transition: width 0.3s ease, height 0.3s ease;
 }
 
 #gemini-toc-sidebar.collapsed {
-  width: 40px;
-  height: 40px;
-  border-radius: 20px;
+  width: 60px;
+  height: 60px;
   overflow: hidden;
-  cursor: pointer;
 }
 
-/* Dark Mode Support (Basic heuristic if Gemini puts a class on body, 
-   otherwise we assume light but provide dark styles that might need manual trigger or media query) */
-@media (prefers-color-scheme: dark) {
-  #gemini-toc-sidebar {
-    background-color: #1e1e1e;
-    border-color: #333;
-    color: #e0e0e0;
-  }
-}
-
-/* Header & Toggle */
 #gemini-toc-header {
   padding: 12px 16px;
-  border-bottom: 1px solid #f0f0f0;
+  border-bottom: 1px solid #333;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background-color: #fafafa;
-  font-size: 14px;
+  background: #252526;
+  border-radius: 12px 12px 0 0;
+}
+
+.toc-title-text {
   font-weight: 600;
-  color: #5f6368;
+  margin-right: 10px;
 }
 
-@media (prefers-color-scheme: dark) {
-  #gemini-toc-header {
-    background-color: #2d2d2d;
-    border-bottom-color: #333;
-    color: #aaa;
-  }
+/* New Split Button Layout */
+.toc-btn-row {
+  display: flex;
+  gap: 8px;
+  margin-right: 10px;
 }
 
-#gemini-toc-toggle {
-  cursor: pointer;
-  background: none;
+/* Helper Class for Buttons */
+.toc-btn {
   border: none;
-  font-size: 16px;
-  line-height: 1;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.toc-btn:hover {
+  filter: brightness(1.1);
+}
+
+.toc-btn:active {
+  transform: scale(0.97);
+}
+
+/* Secondary Button (Ask) - Small, Gray */
+.toc-btn-secondary {
+  background: #444;
+  color: #ccc;
+  padding: 6px 10px;
+}
+
+/* Primary Button (Scan) - Large, Green */
+.toc-btn-primary {
+  background: #2e7d32;
+  /* Green */
+  color: white;
+  padding: 6px 12px;
+  font-weight: 500;
+}
+
+/* Toggle Sidebar Button */
+#gemini-toc-toggle {
+  background: transparent;
+  border: none;
+  color: #888;
+  cursor: pointer;
+  font-size: 18px;
   padding: 4px;
-  border-radius: 4px;
-  color: inherit;
 }
 
 #gemini-toc-toggle:hover {
-  background-color: rgba(0, 0, 0, 0.05);
+  color: #fff;
 }
 
-/* Content List */
 #gemini-toc-content {
   flex: 1;
   overflow-y: auto;
-  padding: 8px 0;
-  font-size: 13px;
+  padding: 10px;
 }
 
-/* Scrollbar styling */
+/* Hide content when collapsed */
+#gemini-toc-sidebar.collapsed #gemini-toc-content,
+#gemini-toc-sidebar.collapsed .toc-btn-row {
+  display: none;
+}
+
+/* Content Items */
+.toc-subject-group {
+  margin-bottom: 12px;
+}
+
+.toc-item {
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  margin-bottom: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background 0.15s;
+}
+
+.toc-item:hover {
+  background: #333;
+}
+
+.level-0-subject {
+  font-weight: bold;
+  color: #8ab4f8;
+  /* Google Blueish */
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.level-1 {
+  margin-left: 10px;
+  font-size: 13px;
+  color: #e0e0e0;
+}
+
+.level-2 {
+  margin-left: 24px;
+  font-size: 12px;
+  color: #aaa;
+}
+
+.toc-query-group {
+  /* Container for query + subgroups */
+}
+
+.toc-item-wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2px 8px;
+  /* Match toc-item match */
+}
+
+.toc-item-wrapper:hover {
+  background: #333;
+  border-radius: 4px;
+}
+
+.toc-link-text {
+  cursor: pointer;
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.toc-add-subject-btn {
+  cursor: pointer;
+  color: #666;
+  font-weight: bold;
+  margin-left: 6px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.toc-item-wrapper:hover .toc-add-subject-btn {
+  opacity: 1;
+}
+
+.toc-add-subject-btn:hover {
+  color: #8ab4f8;
+}
+
+/* Scrollbar */
 #gemini-toc-content::-webkit-scrollbar {
   width: 6px;
 }
 
 #gemini-toc-content::-webkit-scrollbar-thumb {
-  background-color: #ccc;
+  background-color: #444;
   border-radius: 3px;
-}
-
-/* List Items */
-.toc-item {
-  display: block;
-  padding: 6px 16px;
-  color: #333;
-  text-decoration: none;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  border-left: 2px solid transparent;
-  cursor: pointer;
-}
-
-@media (prefers-color-scheme: dark) {
-  .toc-item {
-    color: #ccc;
-  }
-}
-
-.toc-item:hover {
-  background-color: #f5f5f5;
-  color: #1a73e8;
-}
-
-@media (prefers-color-scheme: dark) {
-  .toc-item:hover {
-    background-color: #333;
-    color: #8ab4f8;
-  }
-}
-
-/* Level 0: Subject Header */
-.toc-subject-group {
-  border-bottom: 1px solid #eee;
-  margin-bottom: 8px;
-}
-
-.toc-item.level-0-subject {
-  font-weight: 700;
-  color: #202124;
-  background-color: #f1f3f4;
-  padding: 8px 16px;
-  font-size: 14px;
-}
-
-.toc-subject-group.collapsed .toc-subject-content {
-  display: none;
-}
-
-/* Level 1: Query Item w/ Button */
-.toc-query-group {
-  margin-bottom: 4px;
-}
-
-.toc-item-wrapper.level-1 {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 6px 16px 6px 24px;
-  /* More indent */
-  cursor: pointer;
-}
-
-.toc-item-wrapper.level-1:hover {
-  background-color: #f5f5f5;
-}
-
-.toc-link-text {
-  flex: 1;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  font-weight: 500;
-  font-size: 13px;
-  color: #3c4043;
-}
-
-/* Add Subject Button */
-.toc-add-subject-btn {
-  opacity: 0;
-  color: #1a73e8;
-  font-weight: bold;
-  font-size: 16px;
-  padding: 0 4px;
-  margin-left: 8px;
-  transition: opacity 0.2s;
-}
-
-.toc-item-wrapper.level-1:hover .toc-add-subject-btn {
-  opacity: 1;
-}
-
-.toc-add-subject-btn:hover {
-  background-color: rgba(26, 115, 232, 0.1);
-  border-radius: 4px;
-}
-
-
-/* Level 2: Sub-headers */
-.toc-subgroups .toc-item.level-2 {
-  padding-left: 40px;
-  /* Even deeper indent */
-  border-left: 2px solid #e0e0e0;
-  margin-left: 28px;
-  font-size: 12px;
-  color: #5f6368;
-}
-
-@media (prefers-color-scheme: dark) {
-  .toc-item.level-0-subject {
-    background-color: #333;
-    color: #e8eaed;
-    border-bottom-color: #444;
-  }
-
-  .toc-subject-group {
-    border-bottom-color: #444;
-  }
-
-  .toc-item-wrapper.level-1:hover {
-    background-color: #2d2d2d;
-  }
-
-  .toc-link-text {
-    color: #bdc1c6;
-  }
-
-  .toc-add-subject-btn {
-    color: #8ab4f8;
-  }
-
-  .toc-item.level-2 {
-    color: #9aa0a6;
-  }
-}
-
-/* Collapsed State Icon Only */
-#gemini-toc-sidebar.collapsed #gemini-toc-header {
-  border-bottom: none;
-  padding: 0;
-  justify-content: center;
-  height: 100%;
-}
-
-#gemini-toc-sidebar.collapsed .toc-title-text {
-  display: none;
-}
-
-#gemini-toc-sidebar.collapsed #gemini-toc-content {
-  display: none;
-}
-
-/* AI Button */
-.toc-ai-button {
-  background: linear-gradient(45deg, #4285f4, #9b72cb);
-  border: none;
-  border-radius: 4px;
-  color: white;
-  font-size: 11px;
-  font-weight: bold;
-  cursor: pointer;
-  padding: 4px 8px;
-  margin-left: 8px;
-  transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.toc-ai-button:hover {
-  transform: scale(1.05);
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-}
-
-.toc-ai-button:disabled {
-  background: #ccc;
-  cursor: not-allowed;
-  transform: none;
-}
-
-/* Sidebar Header Tweaks */
-#gemini-toc-header {
-  /* Allow more space */
-  padding: 10px 16px;
-}
-
-.toc-title-text {
-  margin-right: auto;
 }
