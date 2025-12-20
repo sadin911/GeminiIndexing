@@ -108,8 +108,7 @@ class GeminiToC {
         header.innerHTML = '';
 
         const leftGroup = document.createElement('div');
-        leftGroup.style.display = 'flex';
-        leftGroup.style.alignItems = 'center';
+        leftGroup.className = 'toc-header-left';
 
         leftGroup.appendChild(title);
         leftGroup.appendChild(btnRow);

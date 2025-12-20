@@ -39,6 +39,11 @@
   margin-right: 10px;
 }
 
+.toc-header-left {
+  display: flex;
+  align-items: center;
+}
+
 /* New Split Button Layout */
 .toc-btn-row {
   display: flex;
@@ -102,8 +107,14 @@
 
 /* Hide content when collapsed */
 #gemini-toc-sidebar.collapsed #gemini-toc-content,
-#gemini-toc-sidebar.collapsed .toc-btn-row {
+#gemini-toc-sidebar.collapsed .toc-header-left {
   display: none;
+}
+
+#gemini-toc-sidebar.collapsed #gemini-toc-header {
+  justify-content: center;
+  padding: 0;
+  height: 100%;
 }
 
 /* Content Items */
